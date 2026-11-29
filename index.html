@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RedHouse | Catálogo</title>
+<meta name="description" content="Catálogo de vinos y perfumes RedHouse.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vino:#9a1520; --vino-osc:#730e17; --tinta:#231d1d; --gris:#6f6868;
+  --papel:#fff; --fondo:#d6d9e7; --linea:#e6e1e1;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--tinta);background:var(--fondo);line-height:1.5;
+  padding:clamp(0px,3vw,48px) clamp(0px,4vw,64px) 0;
+  padding-left:max(clamp(0px,4vw,64px),env(safe-area-inset-left));
+  padding-right:max(clamp(0px,4vw,64px),env(safe-area-inset-right))}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--vino);outline-offset:3px}
+img{max-width:100%;display:block}
+
+.pagina{max-width:1280px;margin:0 auto;background:var(--papel);min-height:100vh;padding:0 clamp(18px,5vw,72px)}
+
+/* Cabecera */
+.cabecera{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px 32px;
+  padding:clamp(18px,3vw,34px) 0;padding-top:max(clamp(18px,3vw,34px),env(safe-area-inset-top))}
+.logo{display:flex;flex-direction:column;align-items:center;gap:3px;width:max-content;color:#b3131c;
+  font-family:var(--serif);font-weight:700;font-size:clamp(2rem,3.4vw,2.6rem);line-height:1;letter-spacing:.01em}
+.logo svg{width:100%;height:10px;color:#b3131c;opacity:.75}
+.nav{display:flex;justify-content:flex-end;gap:clamp(18px,2.5vw,36px);font-size:.95rem}
+.nav a{padding:4px 0;transition:color .2s}
+.nav a:hover,.nav a.activo{color:var(--vino)}
+.menu-btn{display:none;font-size:.95rem;padding:8px 14px;border:1px solid var(--tinta);border-radius:999px}
+.selector{display:flex;border:1px solid var(--vino);border-radius:999px;padding:3px}
+.selector button{padding:6px 18px;border-radius:999px;font-size:.9rem;transition:background .2s,color .2s}
+.selector button[aria-pressed="true"]{background:var(--vino);color:#fff}
+
+/* Catálogo */
+.catalogo{display:grid;grid-template-columns:minmax(220px,260px) 1fr;gap:clamp(24px,4vw,64px);padding:clamp(24px,4vw,56px) 0 clamp(40px,6vw,80px);align-items:start}
+.panel{position:sticky;top:16px;border:1px solid var(--vino);border-radius:6px;padding:34px 24px 26px}
+.panel-titulo{position:absolute;top:-.75em;left:50%;transform:translateX(-50%);background:var(--papel);padding:0 14px;
+  font-family:var(--serif);font-weight:500;font-size:1.6rem;color:var(--vino);line-height:1.2}
+.filtros-btn{display:none}
+.colecciones{list-style:none;display:grid;gap:14px}
+.colecciones button{font-size:1rem;text-align:left;color:var(--tinta);transition:color .2s}
+.colecciones button:hover,.colecciones button[aria-current="true"]{color:var(--vino)}
+.colecciones button[aria-current="true"]{font-weight:500}
+.filtrar-titulo{margin:28px 0 12px;font-size:.8rem;color:var(--gris)}
+.filtros{display:flex;flex-wrap:wrap;gap:14px 18px}
+.filtro{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.78rem;min-width:44px}
+.filtro i{width:22px;height:22px;border:1px solid var(--tinta);border-radius:50%;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.filtro i::after{content:"";width:9px;height:5px;border-left:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.filtro[aria-pressed="true"] i{background:var(--vino);border-color:var(--vino)}
+.filtro[aria-pressed="true"] i::after{opacity:1}
+
+/* Rejilla de productos */
+.rejilla{--alto:320px;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(36px,5vw,64px) 0;align-items:start}
+.rejilla.perfumes{--alto:250px}
+.prod{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 clamp(10px,1.6vw,24px)}
+.prod:not(:nth-child(3n+1))::before{content:"";position:absolute;left:0;top:0;height:var(--alto);width:1px;background:var(--tinta)}
+.foto{width:100%;height:var(--alto);position:relative;overflow:hidden;margin-bottom:22px}
+.foto img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.prod h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.2rem,1.7vw,1.45rem);line-height:1.2}
+.prod .desc{margin-top:8px;font-size:.82rem;color:var(--gris);max-width:24ch;font-weight:300}
+.prod .precio{margin-top:10px;font-weight:500;color:var(--vino)}
+.pedir{margin-top:12px;font-size:.85rem;padding:7px 16px;border:1px solid var(--vino);border-radius:999px;color:var(--vino);transition:background .2s,color .2s}
+.pedir:hover{background:var(--vino);color:#fff}
+
+/* Producto destacado en arco (la foto nunca sale por abajo) */
+.prod.destacado h3{font-size:clamp(1.4rem,2.2vw,1.9rem)}
+.prod.destacado .foto{height:var(--alto);width:min(100%,250px);overflow:visible;border-radius:999px 999px 0 0;
+  background:linear-gradient(180deg,#b9c6dc 0%,#dfe3ea 38%,#8f9a63 62%,#5f6b3e 100%)}
+.prod.destacado .foto img{position:absolute;left:0;bottom:0;height:106%;filter:drop-shadow(0 14px 14px rgba(0,0,0,.25))}
+.prod.destacado.sin-fondo .foto{background:linear-gradient(180deg,#f1e7e8,#d9b9bf)}
+.rejilla.perfumes .prod.destacado .foto{background:linear-gradient(180deg,#f1e7e8,#d9b9bf)}
+
+.vacio{padding:60px 0;text-align:center;color:var(--gris)}
+
+/* Contacto */
+.contacto{border-top:1px solid var(--linea);padding:clamp(40px,6vw,72px) 0;text-align:center}
+.contacto h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,3.4vw,2.6rem);color:var(--vino)}
+.contacto p{margin:8px auto 26px;color:var(--gris);max-width:44ch}
+.botones{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{padding:12px 26px;border-radius:999px;font-weight:500;transition:background .2s,color .2s;border:1px solid var(--vino)}
+.btn-wa{background:var(--vino);color:#fff}.btn-wa:hover{background:var(--vino-osc)}
+.btn-mail{color:var(--vino)}.btn-mail:hover{background:var(--vino);color:#fff}
+.pie{padding:22px 0 28px;text-align:center;font-size:.8rem;color:var(--gris);border-top:1px solid var(--linea)}
+.flotante{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;
+  background:#25a244;color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:20;transition:transform .2s}
+.flotante:hover{transform:scale(1.06)}
+.flotante svg{width:28px;height:28px}
+
+/* Tablet */
+@media (max-width:1000px){
+  .catalogo{grid-template-columns:1fr}
+  .panel{position:relative;top:0;padding:22px 20px;display:grid;gap:12px}
+  .panel-titulo{position:static;transform:none;padding:0;background:none;text-align:center;font-size:1.5rem}
+  .filtros-btn{display:block;justify-self:center;font-size:.9rem;color:var(--vino);padding:4px 10px;border-bottom:1px solid var(--vino)}
+  .panel-cuerpo{display:none}
+  .panel-cuerpo.abierto{display:block}
+  .colecciones{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+  .rejilla{grid-template-columns:repeat(2,1fr)}
+  .prod:not(:nth-child(3n+1))::before{display:none}
+  .prod:not(:nth-child(2n+1))::before{display:block}
+}
+/* Móvil */
+@media (max-width:720px){
+  body{padding-top:0}
+  .cabecera{grid-template-columns:auto 1fr;grid-template-areas:"logo menu" "sel sel"}
+  .logo{grid-area:logo;align-items:flex-start}
+  .menu-btn{display:block;grid-area:menu;justify-self:end}
+  .selector{grid-area:sel;justify-self:stretch}
+  .selector button{flex:1}
+  .nav{display:none;grid-column:1/-1;flex-direction:column;gap:6px;padding:6px 0}
+  .nav.abierto{display:flex}
+  .nav a{padding:10px 0;border-bottom:1px solid var(--linea)}
+  .prod::before{display:none!important}
+  .rejilla{--alto:210px}
+  .rejilla.perfumes{--alto:190px}
+  .prod .desc{font-size:.76rem}
+  .prod.destacado{grid-column:1/-1}
+  .prod.destacado .foto{height:340px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+</style>
+</head>
+<body>
+<div class="pagina" id="inicio">
+  <header class="cabecera">
+    <a class="logo" href="#inicio" aria-label="RedHouse, inicio"><span>RedHouse</span><svg viewBox="0 0 120 10" aria-hidden="true"><path d="M2 5h42M76 5h42M52 5c3-5 6 5 8 0s5-5 8 0" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#catalogo" class="activo">Catálogo</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="selector" role="group" aria-label="Elegir catálogo">
+      <button data-cat="bebidas" aria-pressed="true">Bebidas</button>
+      <button data-cat="perfumes" aria-pressed="false">Perfumes</button>
+    </div>
+  </header>
+
+  <main class="catalogo" id="catalogo">
+    <aside class="panel">
+      <h2 class="panel-titulo" id="tituloCatalogo">Catálogo</h2>
+      <button class="filtros-btn" id="filtrosBtn" aria-expanded="false" aria-controls="panelCuerpo">Ver filtros</button>
+      <div class="panel-cuerpo" id="panelCuerpo">
+        <ul class="colecciones" id="colecciones"></ul>
+        <p class="filtrar-titulo">Filtrar por</p>
+        <div class="filtros" id="filtros"></div>
+      </div>
+    </aside>
+    <section class="vitrina" aria-label="Productos">
+      <div class="rejilla" id="rejilla" aria-live="polite"></div>
+      <p class="vacio" id="vacio" hidden>No hay productos con esos filtros. Quita alguno para ver más.</p>
+    </section>
+  </main>
+
+  <section class="contacto" id="contacto">
+    <h2>¿Te interesa algo?</h2>
+    <p>Escríbenos y te respondemos con disponibilidad y formas de entrega.</p>
+    <div class="botones">
+      <a class="btn btn-wa" id="contactoWa" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      <a class="btn btn-mail" id="contactoMail">Enviar un correo</a>
+    </div>
+  </section>
+
+  <footer class="pie">© <span id="anio"></span> RedHouse</footer>
+</div>
+
+<a class="flotante" id="flotante" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.400-5.900c-.2-.1-1.400-.7-1.600-.8s-.4-.1-.5.100l-.7.900c-.1.200-.3.200-.5.100a6.600 6.600 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.1 0-.3 0-.4l-.7-1.700c-.2-.4-.4-.4-.5-.4h-.4c-.2 0-.4.100-.6.300-.2.300-.9.900-.9 2.200s.9 2.500 1 2.700c.1.200 1.800 2.800 4.400 3.900 1.600.7 2.300.7 3.100.6.500-.1 1.400-.6 1.600-1.200.2-.6.200-1.100.1-1.200l-.4-.2Z"/></svg>
+</a>
+<script>
+/* ========== CONFIGURACIÓN: cambia estos datos ========== */
+const WHATSAPP = "50577978270";          // código de país + número, sin + ni espacios
+const CORREO   = "redhousecommercial@outlook.com";
+const MONEDA   = "C$";
+
+/* ========== PRODUCTOS ==========
+   imagen: ruta de tu foto (ej. "imagenes/bebidas/ron-7.webp"). Si no existe, se muestra una botella de muestra.
+   coleccion: categoría del menú lateral (escrita igual que en "colecciones").
+   etiquetas: para los filtros de círculos (puedes poner varias o dejarlo vacío []).
+   precio: opcional. Si lo quitas, la tarjeta muestra "Consultar precio".
+   destacado: true muestra el producto grande dentro del arco (usa uno por catálogo). */
+const CATALOGOS = {
+  bebidas: {
+    colecciones: ["Todos", "Vinos", "Sangrías", "Whiskeys", "Rones", "Tequilas"],
+    filtros: ["Novedades", "Ofertas", "Regalos"],
+    productos: [
+      { nombre: "Carlos Rossi - California Red", descripcion: "California Red - Vino tinto seco, 750 ml.", precio: 480, imagen: "imagenes/bebidas/caliredpeque.webp", coleccion: "Vinos", etiquetas: ["Novedades"], color: "#5a1620" },
+      { nombre: "Whisky Red Label - Johnnie Walker", descripcion: "Whisky Red Label 1 L.", precio: 1250, imagen: "imagenes/bebidas/redlabelgrande.avif", coleccion: "Whiskeys", etiquetas: ["Regalos"], color: "#8a5a1e", destacado: true },
+      { nombre: "Whisky Red Label - Johnnie Walker", descripcion: "Whisky Red Label 375 L.", precio: 1250, imagen: "imagenes/bebidas/redlabelpequeno.webp", coleccion: "Whiskeys", etiquetas: ["Regalos"], color: "#8a5a1e", destacado: false },
+      { nombre: "Sangría Peñasol", descripcion: "Vino con frutas y especias, 1 L.", precio: 320, imagen: "imagenes/bebidas/penasol1l.png", coleccion: "Sangrías", etiquetas: ["Ofertas"], color: "#8a1c2c" },
+      { nombre: "Don Julio Blanco", descripcion: "Tequila Don julio, 750 ml.", precio: 640, imagen: "imagenes/bebidas/donjulioblanco.webp", coleccion: "Tequilas", etiquetas: ["Regalos"], color: "#7a3a14" },
+      { nombre: "Bacardi Carta Negra", descripcion: "Bacardi Carta negra, ron oscuro, 750 ml.", precio: 640, imagen: "imagenes/bebidas/bacardicartanegra.png", coleccion: "Rones", etiquetas: ["Regalos"], color: "#7a3a14" },
+      { nombre: "Carlos Rossi - California Red", descripcion: "Vino tinto intenso, 1 L.", precio: 560, imagen: "imagenes/bebidas/californiared15l.webp", coleccion: "Vinos", etiquetas: ["Ofertas"], color: "#3f0f18" },
+      { nombre: "Sangría Carlos Rossi", descripcion: "vino dulce, afrutada y de estilo casual, elaborada principalmente a base de vino tinto, 1 L.", precio: 800, imagen: "imagenes/bebidas/sangriacrgrande.webp", coleccion: "Sangrías", etiquetas: ["Novedades"], color: "#b02a45" }
+    ]
+  },
+  perfumes: {
+    colecciones: ["Todos", "Florales", "Amaderados", "Cítricos", "Frescos"],
+    filtros: ["Mujer", "Hombre", "Unisex"],
+    productos: [
+      { nombre: "Antonio Banderas - Elixir", descripcion: "Eau de parfum natural. 100 ml.", precio: 1829, imagen: "imagenes/perfumes/abelixir.webp", coleccion: "Cítricos", etiquetas: ["Hombre"], color: "#7a2a1e", destacado: true },
+      { nombre: "Antonio Banderas - The Secret", descripcion: "Fragancia masculina de Antonio Banderas.", imagen: "imagenes/perfumes/thesecret.webp", coleccion: "Amaderados", etiquetas: ["Hombre"], color: "#2a2a3a" },
+      { nombre: "Antonio Banderas - The Golden Secret", descripcion: "Fragancia masculina, versión dorada de The Secret.", imagen: "imagenes/perfumes/goldensecret.webp", coleccion: "Amaderados", etiquetas: ["Hombre"], color: "#a8842a" },
+      { nombre: "Antonio Banderas - The Icon Supreme", descripcion: "Fragancia masculina de la línea The Icon.", imagen: "imagenes/perfumes/supremeicon.webp", coleccion: "Amaderados", etiquetas: ["Hombre"], color: "#2a2a2a" },
+      { nombre: "Antonio Banderas - The Icon Elixir Woman", descripcion: "Fragancia femenina de la línea The Icon.", imagen: "imagenes/perfumes/elixirwoman.png", coleccion: "Florales", etiquetas: ["Mujer"], color: "#b84a62" },
+      { nombre: "Carolina Herrera - 212 NYC", descripcion: "Fragancia fresca y urbana de la línea 212.", imagen: "imagenes/perfumes/212nycmale.webp", coleccion: "Florales", etiquetas: ["Mujer"], color: "#c98a9a" },
+      { nombre: "Carolina Herrera - 212 Clásico", descripcion: "El clásico de la línea 212 de Carolina Herrera.", imagen: "imagenes/perfumes/212nycmujer.webp", coleccion: "Florales", etiquetas: ["Mujer"], color: "#d9a0aa" },
+      { nombre: "Carolina Herrera - Eau de Parfum Mujer", descripcion: "Eau de parfum femenino. 100 ml.", imagen: "imagenes/perfumes/chmujer.webp", coleccion: "Florales", etiquetas: ["Mujer"], color: "#8a2a4a" },
+      { nombre: "Giorgio Armani - Acqua di Giò", descripcion: "Fragancia masculina fresca y acuática, un clásico de Armani.", imagen: "imagenes/perfumes/acuadigio.webp", coleccion: "Frescos", etiquetas: ["Hombre"], color: "#4a7aa0" },
+      { nombre: "Jean Paul Gaultier - Hombre", descripcion: "Fragancia masculina de Jean Paul Gaultier.", imagen: "imagenes/perfumes/jpghombre.png", coleccion: "Amaderados", etiquetas: ["Hombre"], color: "#2a4a7a" },
+      { nombre: "Shakira - Perfumes", descripcion: "Fragancia femenina de la línea Shakira.", imagen: "imagenes/perfumes/shakira.webp", coleccion: "Florales", etiquetas: ["Mujer"], color: "#d98a5a" },
+      { nombre: "Chanel Nº 5", descripcion: "Fragancia femenina floral aldehídica, el clásico de Chanel.", imagen: "imagenes/perfumes/chaneln5.avif", coleccion: "Florales", etiquetas: ["Mujer"], color: "#e0b0a0" }
+    ]
+  }
+};
+
+/* ========== LÓGICA ========== */
+const $ = (s) => document.querySelector(s);
+const estado = { cat: "bebidas", coleccion: "Todos", filtros: new Set() };
+
+function botellaMuestra(cat, color) {
+  const botella = cat === "bebidas";
+  const forma = botella
+    ? `<rect x="68" y="6" width="24" height="14" rx="2" fill="#2a1a1a"/><path d="M70 20h20v60c0 14 26 22 26 52v180c0 8-6 14-14 14H58c-8 0-14-6-14-14V132c0-30 26-38 26-52Z" fill="${color}"/><rect x="44" y="190" width="72" height="80" fill="#efe6d2"/><rect x="52" y="204" width="56" height="4" fill="${color}"/><rect x="60" y="216" width="40" height="3" fill="#bbb"/>`
+    : `<rect x="62" y="6" width="36" height="34" rx="4" fill="#2a1a1a"/><rect x="74" y="40" width="12" height="14" fill="#999"/><rect x="26" y="54" width="108" height="170" rx="14" fill="${color}" opacity=".9"/><rect x="44" y="110" width="72" height="56" fill="#f3ece0"/><rect x="54" y="132" width="52" height="3" fill="${color}"/>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 ${botella ? 300 : 232}">${forma}</svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+function enlaceWhatsApp(texto) {
+  return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
+}
+
+function renderPanel() {
+  const c = CATALOGOS[estado.cat];
+  $("#colecciones").innerHTML = c.colecciones.map((n) =>
+    `<li><button data-col="${n}" aria-current="${n === estado.coleccion}">${n}</button></li>`).join("");
+  $("#filtros").innerHTML = c.filtros.map((n) =>
+    `<button class="filtro" data-filtro="${n}" aria-pressed="${estado.filtros.has(n)}"><i></i>${n}</button>`).join("");
+}
+
+function renderProductos() {
+  const c = CATALOGOS[estado.cat];
+  const lista = c.productos.filter((p) =>
+    (estado.coleccion === "Todos" || p.coleccion === estado.coleccion) &&
+    (estado.filtros.size === 0 || p.etiquetas.some((t) => estado.filtros.has(t))));
+  $("#rejilla").innerHTML = lista.map((p) => {
+    const tienePrecio = p.precio != null;
+    const msg = `Hola RedHouse, me interesa: ${p.nombre}${tienePrecio ? ` (${MONEDA} ${p.precio})` : ""}. ¿Está disponible?`;
+    return `<article class="prod${p.destacado ? " destacado" : ""}">
+      <div class="foto"><img src="${p.imagen}" alt="${p.nombre}" loading="lazy" data-color="${p.color}"></div>
+      <h3>${p.nombre}</h3>
+      <p class="desc">${p.descripcion}</p>
+      <p class="precio">${tienePrecio ? `${MONEDA} ${p.precio.toLocaleString("es-NI")}` : "Consultar precio"}</p>
+      <a class="pedir" href="${enlaceWhatsApp(msg)}" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+    </article>`;
+  }).join("");
+  $("#vacio").hidden = lista.length > 0;
+}
+
+function cambiarCatalogo(cat) {
+  estado.cat = cat; estado.coleccion = "Todos"; estado.filtros.clear();
+  document.querySelectorAll(".selector button").forEach((b) =>
+    b.setAttribute("aria-pressed", String(b.dataset.cat === cat)));
+  document.title = `RedHouse | ${cat === "bebidas" ? "Bebidas" : "Perfumes"}`;
+  history.replaceState(null, "", "#" + cat);
+  $("#rejilla").className = "rejilla " + cat;
+  renderPanel(); renderProductos();
+}
+
+/* Eventos */
+document.querySelector(".selector").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (b) cambiarCatalogo(b.dataset.cat);
+});
+$("#colecciones").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  estado.coleccion = b.dataset.col; renderPanel(); renderProductos();
+});
+$("#filtros").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const n = b.dataset.filtro;
+  estado.filtros.has(n) ? estado.filtros.delete(n) : estado.filtros.add(n);
+  renderPanel(); renderProductos();
+});
+/* Si tu foto no existe todavía, usa la botella de muestra */
+$("#rejilla").addEventListener("error", (e) => {
+  const img = e.target;
+  if (img.tagName === "IMG" && !img.dataset.fallo) {
+    img.dataset.fallo = "1";
+    img.src = botellaMuestra(estado.cat, img.dataset.color || "#5a1620");
+    img.closest(".prod").classList.add("sin-fondo");
+  }
+}, true);
+
+function alternar(btn, el) {
+  btn.addEventListener("click", () => {
+    const abierto = el.classList.toggle("abierto");
+    btn.setAttribute("aria-expanded", String(abierto));
+    if (btn.id === "filtrosBtn") btn.textContent = abierto ? "Ocultar filtros" : "Ver filtros";
+  });
+}
+alternar($("#menuBtn"), $("#nav"));
+alternar($("#filtrosBtn"), $("#panelCuerpo"));
+$("#nav").addEventListener("click", (e) => { if (e.target.tagName === "A") $("#nav").classList.remove("abierto"); });
+
+/* Contacto */
+const hola = "Hola RedHouse, quisiera más información sobre su catálogo.";
+$("#contactoWa").href = enlaceWhatsApp(hola);
+$("#flotante").href = enlaceWhatsApp(hola);
+$("#contactoMail").href = `mailto:${CORREO}?subject=${encodeURIComponent("Consulta RedHouse")}&body=${encodeURIComponent(hola)}`;
+$("#anio").textContent = new Date().getFullYear();
+
+cambiarCatalogo(location.hash === "#perfumes" ? "perfumes" : "bebidas");
+
+</script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+:root{
+  --vino:#8a2434; --vino-osc:#6d1a28; --tinta:#231d1d; --gris:#6f6868;
+  --papel:#fff; --fondo:#d6d9e7; --linea:#e6e1e1;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--tinta);background:var(--fondo);line-height:1.5;
+  padding:clamp(0px,3vw,48px) clamp(0px,4vw,64px) 0;
+  padding-left:max(clamp(0px,4vw,64px),env(safe-area-inset-left));
+  padding-right:max(clamp(0px,4vw,64px),env(safe-area-inset-right))}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--vino);outline-offset:3px}
+img{max-width:100%;display:block}
+
+.pagina{max-width:1280px;margin:0 auto;background:var(--papel);min-height:100vh;
+  padding:0 clamp(18px,5vw,72px) 0}
+
+/* Cabecera */
+.cabecera{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px 32px;
+  padding:clamp(18px,3vw,34px) 0;padding-top:max(clamp(18px,3vw,34px),env(safe-area-inset-top))}
+.logo{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.3rem);font-weight:500;line-height:1;color:var(--tinta);display:flex;flex-direction:column;align-items:center;gap:4px}
+.logo svg{width:100%;height:10px;color:var(--gris)}
+.nav{display:flex;justify-content:flex-end;gap:clamp(18px,2.5vw,36px);font-size:.95rem}
+.nav a{padding:4px 0;border-bottom:1px solid transparent;transition:color .2s}
+.nav a:hover,.nav a.activo{color:var(--vino)}
+.menu-btn{display:none;font-size:.95rem;padding:8px 14px;border:1px solid var(--tinta);border-radius:999px}
+.selector{display:flex;border:1px solid var(--vino);border-radius:999px;padding:3px}
+.selector button{padding:6px 18px;border-radius:999px;font-size:.9rem;transition:background .2s,color .2s}
+.selector button[aria-pressed="true"]{background:var(--vino);color:#fff}
+
+/* Catálogo */
+.catalogo{display:grid;grid-template-columns:minmax(220px,260px) 1fr;gap:clamp(24px,4vw,64px);padding:clamp(24px,4vw,56px) 0 clamp(40px,6vw,80px);align-items:start}
+.panel{position:relative;border:1px solid var(--vino);border-radius:6px;padding:34px 24px 26px;position:sticky;top:16px}
+.panel-titulo{position:absolute;top:-.75em;left:50%;transform:translateX(-50%);background:var(--papel);padding:0 14px;
+  font-family:var(--serif);font-weight:500;font-size:1.6rem;color:var(--vino);line-height:1.2}
+.filtros-btn{display:none}
+.colecciones{list-style:none;display:grid;gap:14px}
+.colecciones button{font-size:1rem;text-align:left;color:var(--tinta);transition:color .2s}
+.colecciones button:hover,.colecciones button[aria-current="true"]{color:var(--vino)}
+.colecciones button[aria-current="true"]{font-weight:500}
+.filtrar-titulo{margin:28px 0 12px;font-size:.8rem;color:var(--gris)}
+.filtros{display:flex;flex-wrap:wrap;gap:14px 18px}
+.filtro{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.78rem;min-width:44px}
+.filtro i{width:22px;height:22px;border:1px solid var(--tinta);border-radius:50%;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.filtro i::after{content:"";width:9px;height:5px;border-left:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.filtro[aria-pressed="true"] i{background:var(--vino);border-color:var(--vino)}
+.filtro[aria-pressed="true"] i::after{opacity:1}
+
+/* Rejilla de productos */
+.rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(36px,5vw,64px) 0;align-items:end}
+.prod{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 clamp(10px,1.6vw,24px)}
+.prod:not(:nth-child(3n+1))::before{content:"";position:absolute;left:0;top:30px;height:260px;width:1px;background:var(--tinta)}
+.foto{width:100%;height:290px;display:grid;place-items:center;margin-bottom:22px}
+.foto img{max-height:100%;width:auto;object-fit:contain}
+.prod h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.2rem,1.7vw,1.45rem);line-height:1.2}
+.prod .desc{margin-top:8px;font-size:.82rem;color:var(--gris);max-width:24ch;font-weight:300}
+.prod .precio{margin-top:10px;font-weight:500;color:var(--vino)}
+.pedir{margin-top:12px;font-size:.85rem;padding:7px 16px;border:1px solid var(--vino);border-radius:999px;color:var(--vino);transition:background .2s,color .2s}
+.pedir:hover{background:var(--vino);color:#fff}
+
+/* Producto destacado en arco */
+.prod.destacado h3{font-size:clamp(1.4rem,2.2vw,1.9rem)}
+.prod.destacado .foto{height:360px;width:min(100%,250px);border-radius:999px 999px 0 0;margin-bottom:22px;
+  background:linear-gradient(180deg,#b9c6dc 0%,#dfe3ea 38%,#8f9a63 62%,#5f6b3e 100%);position:relative;overflow:visible}
+.prod.destacado .foto img{max-height:112%;margin-top:-6%;position:relative;filter:drop-shadow(0 14px 14px rgba(0,0,0,.25))}
+.prod.destacado.sin-fondo .foto{background:linear-gradient(180deg,#f1e7e8,#d9b9bf)}
+.prod.destacado::before{top:60px;height:290px}
+
+.vacio{padding:60px 0;text-align:center;color:var(--gris)}
+
+/* Contacto */
+.contacto{border-top:1px solid var(--linea);padding:clamp(40px,6vw,72px) 0;text-align:center}
+.contacto h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,3.4vw,2.6rem);color:var(--vino)}
+.contacto p{margin:8px auto 26px;color:var(--gris);max-width:44ch}
+.botones{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{padding:12px 26px;border-radius:999px;font-weight:500;transition:background .2s,color .2s;border:1px solid var(--vino)}
+.btn-wa{background:var(--vino);color:#fff}.btn-wa:hover{background:var(--vino-osc)}
+.btn-mail{color:var(--vino)}.btn-mail:hover{background:var(--vino);color:#fff}
+.pie{padding:22px 0 28px;text-align:center;font-size:.8rem;color:var(--gris);border-top:1px solid var(--linea)}
+.flotante{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;
+  background:#25a244;color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:20;transition:transform .2s}
+.flotante:hover{transform:scale(1.06)}
+.flotante svg{width:28px;height:28px}
+
+/* Tablet */
+@media (max-width:1000px){
+  .catalogo{grid-template-columns:1fr}
+  .panel{position:relative;top:0;padding:22px 20px}
+  .panel-titulo{position:static;transform:none;padding:0;background:none;text-align:center;font-size:1.5rem}
+  .panel{display:grid;gap:12px}
+  .filtros-btn{display:block;justify-self:center;font-size:.9rem;color:var(--vino);padding:4px 10px;border-bottom:1px solid var(--vino)}
+  .panel-cuerpo{display:none}
+  .panel-cuerpo.abierto{display:block}
+  .colecciones{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+  .rejilla{grid-template-columns:repeat(2,1fr)}
+  .prod:not(:nth-child(3n+1))::before{display:none}
+  .prod:not(:nth-child(2n+1))::before{display:block}
+}
+/* Móvil */
+@media (max-width:720px){
+  body{padding-top:0}
+  .cabecera{grid-template-columns:auto 1fr;grid-template-areas:"logo menu" "sel sel"}
+  .logo{grid-area:logo;align-items:flex-start;width:max-content}
+  .menu-btn{display:block;grid-area:menu;justify-self:end}
+  .selector{grid-area:sel;justify-self:stretch}
+  .selector button{flex:1}
+  .nav{display:none;grid-column:1/-1;flex-direction:column;gap:6px;padding:6px 0}
+  .nav.abierto{display:flex}
+  .nav a{padding:10px 0;border-bottom:1px solid var(--linea)}
+  .prod::before{display:none!important}
+  .foto{height:210px}
+  .prod .desc{font-size:.76rem}
+  .prod.destacado{grid-column:1/-1}
+  .prod.destacado .foto{height:340px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
